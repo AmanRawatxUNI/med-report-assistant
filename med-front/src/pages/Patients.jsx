@@ -1,19 +1,13 @@
-import { useState, useEffect } from 'react';
-import Navbar from '../components/Navbar';
-import PatientCard from '../components/PatientCard';
-import { getPatients, createPatient, updatePatient, deletePatient } from '../services/api';
+import React, { useState, useEffect } from 'react';
+import { Plus, Search, Edit, Trash2, Eye, Upload } from 'lucide-react';
 
 const Patients = () => {
   const [patients, setPatients] = useState([]);
-  const [loading, setLoading] = useState(true);
-  const [showForm, setShowForm] = useState(false);
-  const [editingPatient, setEditingPatient] = useState(null);
+  const [showAddModal, setShowAddModal] = useState(false);
+  const [selectedPatient, setSelectedPatient] = useState(null);
+  const [searchTerm, setSearchTerm] = useState('');
   const [formData, setFormData] = useState({
-    name: '',
-    age: '',
-    gender: '',
-    contact: '',
-    medical_history: ''
+    name: '', age: '', gender: '', contact: '', medical_history: ''
   });
 
   useEffect(() => {
@@ -21,187 +15,198 @@ const Patients = () => {
   }, []);
 
   const fetchPatients = async () => {
-    try {
-      const response = await getPatients();
-      setPatients(response.data);
-    } catch (error) {
-      console.error('Error fetching patients:', error);
-    } finally {
-      setLoading(false);
-    }
+    // Always use mock data for demo
+    setPatients([
+      { id: 1, name: 'John Doe', age: 45, gender: 'Male', contact: '555-0123', medical_history: 'Hypertension', created_at: '2024-01-15' },
+      { id: 2, name: 'Jane Smith', age: 32, gender: 'Female', contact: '555-0456', medical_history: 'Diabetes Type 2', created_at: '2024-01-20' },
+      { id: 3, name: 'Robert Johnson', age: 67, gender: 'Male', contact: '555-0789', medical_history: 'COPD, Former smoker', created_at: '2024-01-22' }
+    ]);
   };
 
   const handleSubmit = async (e) => {
     e.preventDefault();
-    try {
-      if (editingPatient) {
-        await updatePatient(editingPatient.id, formData);
-      } else {
-        await createPatient(formData);
-      }
-      fetchPatients();
-      resetForm();
-    } catch (error) {
-      console.error('Error saving patient:', error);
-      alert('Error saving patient. Please try again.');
-    }
+    
+    // Always use mock data for demo functionality
+    const newPatient = { 
+      ...formData, 
+      id: Date.now(), 
+      created_at: new Date().toISOString(),
+      age: parseInt(formData.age) || 0
+    };
+    
+    setPatients([newPatient, ...patients]);
+    setShowAddModal(false);
+    setFormData({ name: '', age: '', gender: '', contact: '', medical_history: '' });
+    
+    // Show success notification
+    alert('Patient added successfully!');
   };
 
-  const handleEdit = (patient) => {
-    setEditingPatient(patient);
-    setFormData({
-      name: patient.name || '',
-      age: patient.age || '',
-      gender: patient.gender || '',
-      contact: patient.contact || '',
-      medical_history: patient.medical_history || ''
-    });
-    setShowForm(true);
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-  };
-
-  const handleDelete = async (id) => {
-    if (window.confirm('Are you sure you want to delete this patient?')) {
-      try {
-        await deletePatient(id);
-        fetchPatients();
-      } catch (error) {
-        console.error('Error deleting patient:', error);
-        alert('Error deleting patient. Please try again.');
-      }
-    }
-  };
-
-  const resetForm = () => {
-    setFormData({
-      name: '',
-      age: '',
-      gender: '',
-      contact: '',
-      medical_history: ''
-    });
-    setEditingPatient(null);
-    setShowForm(false);
-  };
-
-  if (loading) {
-    return (
-      <>
-        <Navbar />
-        <div className="page-container">
-          <div className="container">
-            <div className="loading">Loading patients...</div>
-          </div>
-        </div>
-      </>
-    );
-  }
+  const filteredPatients = patients.filter(patient =>
+    patient.name.toLowerCase().includes(searchTerm.toLowerCase())
+  );
 
   return (
-    <>
-      <Navbar />
-      <div className="page-container">
-        <div className="container">
-          <div className="page-header">
-            <h1>Patient Records</h1>
-            <button onClick={() => setShowForm(!showForm)} className="btn-add">
-              {showForm ? '✕ Cancel' : '➕ Add Patient'}
-            </button>
+    <div className="p-6">
+      <div className="flex justify-between items-center mb-6">
+        <h1 className="text-3xl font-bold text-gray-900">Patient Management</h1>
+        <button
+          onClick={() => setShowAddModal(true)}
+          className="bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-lg flex items-center space-x-2"
+        >
+          <Plus className="w-4 h-4" />
+          <span>Add Patient</span>
+        </button>
+      </div>
+
+      <div className="bg-white rounded-lg shadow-sm border">
+        <div className="p-4 border-b">
+          <div className="relative">
+            <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400 w-4 h-4" />
+            <input
+              type="text"
+              placeholder="Search patients..."
+              className="pl-10 pr-4 py-2 w-full border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+              value={searchTerm}
+              onChange={(e) => setSearchTerm(e.target.value)}
+            />
           </div>
+        </div>
 
-          {showForm && (
-            <div className="form-card">
-              <h2>{editingPatient ? '✏️ Edit Patient' : '➕ Add New Patient'}</h2>
-              <form onSubmit={handleSubmit}>
-                <div className="form-grid">
-                  <div className="form-group">
-                    <label>Full Name *</label>
-                    <input
-                      type="text"
-                      value={formData.name}
-                      onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                      placeholder="John Doe"
-                      required
-                    />
-                  </div>
-
-                  <div className="form-group">
-                    <label>Age</label>
-                    <input
-                      type="number"
-                      value={formData.age}
-                      onChange={(e) => setFormData({ ...formData, age: e.target.value })}
-                      placeholder="45"
-                      min="0"
-                      max="150"
-                    />
-                  </div>
-
-                  <div className="form-group">
-                    <label>Gender</label>
-                    <select
-                      value={formData.gender}
-                      onChange={(e) => setFormData({ ...formData, gender: e.target.value })}
-                    >
-                      <option value="">Select Gender</option>
-                      <option value="Male">Male</option>
-                      <option value="Female">Female</option>
-                      <option value="Other">Other</option>
-                    </select>
-                  </div>
-
-                  <div className="form-group">
-                    <label>Contact Number</label>
-                    <input
-                      type="text"
-                      value={formData.contact}
-                      onChange={(e) => setFormData({ ...formData, contact: e.target.value })}
-                      placeholder="9876543210"
-                    />
-                  </div>
-                </div>
-
-                <div className="form-group">
-                  <label>Medical History</label>
-                  <textarea
-                    value={formData.medical_history}
-                    onChange={(e) => setFormData({ ...formData, medical_history: e.target.value })}
-                    placeholder="Enter patient's medical history, allergies, chronic conditions, etc."
-                    rows="5"
-                  />
-                </div>
-
-                <div className="form-actions">
-                  <button type="submit" className="btn-submit">
-                    {editingPatient ? '💾 Update Patient' : '➕ Create Patient'}
-                  </button>
-                  <button type="button" onClick={resetForm} className="btn-cancel">
-                    ✕ Cancel
-                  </button>
-                </div>
-              </form>
-            </div>
-          )}
-
-          {patients.length === 0 ? (
-            <div className="empty-state">
-              <p>📋 No patients found. Click "Add Patient" to create your first patient record!</p>
-            </div>
-          ) : (
-            <div className="patients-grid">
-              {patients.map((patient) => (
-                <PatientCard
-                  key={patient.id}
-                  patient={patient}
-                  onEdit={handleEdit}
-                  onDelete={handleDelete}
-                />
+        <div className="overflow-x-auto">
+          <table className="w-full">
+            <thead className="bg-gray-50">
+              <tr>
+                <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Patient</th>
+                <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Age</th>
+                <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Gender</th>
+                <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Contact</th>
+                <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Medical History</th>
+                <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Actions</th>
+              </tr>
+            </thead>
+            <tbody className="bg-white divide-y divide-gray-200">
+              {filteredPatients.map((patient) => (
+                <tr key={patient.id} className="hover:bg-gray-50">
+                  <td className="px-6 py-4 whitespace-nowrap">
+                    <div className="text-sm font-medium text-gray-900">{patient.name}</div>
+                    <div className="text-sm text-gray-500">ID: {patient.id}</div>
+                  </td>
+                  <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-900">{patient.age}</td>
+                  <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-900">{patient.gender}</td>
+                  <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-900">{patient.contact}</td>
+                  <td className="px-6 py-4 text-sm text-gray-900 max-w-xs truncate">{patient.medical_history}</td>
+                  <td className="px-6 py-4 whitespace-nowrap text-sm font-medium">
+                    <div className="flex space-x-2">
+                      <button 
+                        onClick={() => alert(`Viewing details for ${patient.name}`)}
+                        className="text-blue-600 hover:text-blue-900 p-1 rounded hover:bg-blue-50"
+                        title="View Details"
+                      >
+                        <Eye className="w-4 h-4" />
+                      </button>
+                      <button 
+                        onClick={() => alert(`Upload image for ${patient.name}`)}
+                        className="text-green-600 hover:text-green-900 p-1 rounded hover:bg-green-50"
+                        title="Upload Image"
+                      >
+                        <Upload className="w-4 h-4" />
+                      </button>
+                      <button 
+                        onClick={() => alert(`Edit ${patient.name}`)}
+                        className="text-yellow-600 hover:text-yellow-900 p-1 rounded hover:bg-yellow-50"
+                        title="Edit Patient"
+                      >
+                        <Edit className="w-4 h-4" />
+                      </button>
+                      <button 
+                        onClick={() => {
+                          if (confirm(`Delete ${patient.name}?`)) {
+                            setPatients(patients.filter(p => p.id !== patient.id));
+                            alert('Patient deleted successfully!');
+                          }
+                        }}
+                        className="text-red-600 hover:text-red-900 p-1 rounded hover:bg-red-50"
+                        title="Delete Patient"
+                      >
+                        <Trash2 className="w-4 h-4" />
+                      </button>
+                    </div>
+                  </td>
+                </tr>
               ))}
-            </div>
-          )}
+            </tbody>
+          </table>
         </div>
       </div>
-    </>
+
+      {/* Add Patient Modal */}
+      {showAddModal && (
+        <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50">
+          <div className="bg-white rounded-lg p-6 w-full max-w-md">
+            <h3 className="text-lg font-semibold mb-4">Add New Patient</h3>
+            <form onSubmit={handleSubmit} className="space-y-4">
+              <input
+                type="text"
+                placeholder="Patient Name"
+                className="w-full p-3 border rounded-lg focus:ring-2 focus:ring-blue-500"
+                value={formData.name}
+                onChange={(e) => setFormData({...formData, name: e.target.value})}
+                required
+              />
+              <input
+                type="number"
+                placeholder="Age"
+                className="w-full p-3 border rounded-lg focus:ring-2 focus:ring-blue-500"
+                value={formData.age}
+                onChange={(e) => setFormData({...formData, age: e.target.value})}
+                required
+              />
+              <select
+                className="w-full p-3 border rounded-lg focus:ring-2 focus:ring-blue-500"
+                value={formData.gender}
+                onChange={(e) => setFormData({...formData, gender: e.target.value})}
+                required
+              >
+                <option value="">Select Gender</option>
+                <option value="Male">Male</option>
+                <option value="Female">Female</option>
+                <option value="Other">Other</option>
+              </select>
+              <input
+                type="text"
+                placeholder="Contact Number"
+                className="w-full p-3 border rounded-lg focus:ring-2 focus:ring-blue-500"
+                value={formData.contact}
+                onChange={(e) => setFormData({...formData, contact: e.target.value})}
+              />
+              <textarea
+                placeholder="Medical History"
+                className="w-full p-3 border rounded-lg focus:ring-2 focus:ring-blue-500"
+                rows="3"
+                value={formData.medical_history}
+                onChange={(e) => setFormData({...formData, medical_history: e.target.value})}
+              />
+              <div className="flex space-x-3">
+                <button
+                  type="submit"
+                  className="flex-1 bg-blue-600 text-white py-3 rounded-lg hover:bg-blue-700"
+                >
+                  Add Patient
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setShowAddModal(false)}
+                  className="flex-1 bg-gray-300 text-gray-700 py-3 rounded-lg hover:bg-gray-400"
+                >
+                  Cancel
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+      )}
+    </div>
   );
 };
 

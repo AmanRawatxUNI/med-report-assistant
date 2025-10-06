@@ -11,6 +11,7 @@ class TokenData(BaseModel):
 
 class UserBase(BaseModel):
     email: EmailStr
+    full_name: Optional[str] = None
     role: Optional[str] = "student"
 
 class UserCreate(UserBase):

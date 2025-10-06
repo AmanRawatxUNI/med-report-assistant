@@ -1,4 +1,48 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --primary-blue: #3b82f6;
+  --primary-blue-dark: #1e40af;
+  --secondary-blue: #60a5fa;
+  --accent-green: #10b981;
+  --accent-red: #ef4444;
+  --accent-yellow: #f59e0b;
+  --accent-purple: #8b5cf6;
+  --accent-orange: #f97316;
+  --gray-50: #f9fafb;
+  --gray-100: #f3f4f6;
+  --gray-200: #e5e7eb;
+  --gray-300: #d1d5db;
+  --gray-400: #9ca3af;
+  --gray-500: #6b7280;
+  --gray-600: #4b5563;
+  --gray-700: #374151;
+  --gray-800: #1f2937;
+  --gray-900: #111827;
+  
+  /* Theme variables */
+  --bg-primary: #ffffff;
+  --bg-secondary: #f8fafc;
+  --text-primary: #1f2937;
+  --text-secondary: #6b7280;
+  --border-color: #e5e7eb;
+}
+
+.dark {
+  --bg-primary: #1f2937;
+  --bg-secondary: #111827;
+  --text-primary: #f9fafb;
+  --text-secondary: #d1d5db;
+  --border-color: #374151;
+  --gray-50: #374151;
+  --gray-100: #4b5563;
+  --gray-200: #6b7280;
+  --gray-300: #9ca3af;
+  --gray-900: #f9fafb;
+}
 
 * {
   margin: 0;
@@ -8,477 +52,529 @@
 
 body {
   font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 50%, #f8fafc 100%);
   min-height: 100vh;
-  color: #333;
+  color: var(--text-primary);
+  line-height: 1.6;
+  font-feature-settings: 'cv02', 'cv03', 'cv04', 'cv11';
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  transition: background 0.3s ease, color 0.3s ease;
 }
 
-/* Navbar Styles */
-nav {
-  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-  color: white;
-  padding: 1rem 0;
-  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+.dark body {
+  background: linear-gradient(135deg, #1f2937 0%, #111827 50%, #0f172a 100%);
+  color: var(--text-primary);
 }
 
-nav .container {
-  max-width: 1200px;
-  margin: 0 auto;
-  padding: 0 2rem;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
+/* Dark mode component overrides */
+.dark .bg-white {
+  background-color: var(--bg-primary) !important;
+  color: var(--text-primary);
 }
 
-nav a {
-  color: white;
-  text-decoration: none;
-  font-weight: 600;
-  font-size: 1.5rem;
-  transition: opacity 0.3s;
+.dark .text-gray-900 {
+  color: var(--text-primary) !important;
 }
 
-nav a:hover {
-  opacity: 0.8;
+.dark .text-gray-600 {
+  color: var(--text-secondary) !important;
 }
 
-nav .nav-links {
-  display: flex;
-  gap: 2rem;
-  align-items: center;
+.dark .text-gray-700 {
+  color: var(--text-primary) !important;
 }
 
-nav .nav-links a {
-  font-size: 1rem;
-  font-weight: 500;
+.dark .border-gray-300 {
+  border-color: var(--border-color) !important;
 }
 
-nav button {
-  background: rgba(255, 255, 255, 0.2);
-  border: 2px solid white;
-  color: white;
-  padding: 0.5rem 1.5rem;
-  border-radius: 8px;
-  cursor: pointer;
-  font-weight: 600;
-  transition: all 0.3s;
+.dark .border-gray-200 {
+  border-color: var(--border-color) !important;
 }
 
-nav button:hover {
-  background: white;
-  color: #667eea;
+.dark .bg-gray-50 {
+  background-color: var(--gray-100) !important;
 }
 
-/* Login/Register Pages */
-.auth-container {
-  min-height: 100vh;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 2rem;
+.dark .shadow-sm {
+  box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.3);
 }
 
-.auth-box {
-  background: white;
-  padding: 3rem;
-  border-radius: 20px;
-  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
-  width: 100%;
-  max-width: 450px;
-  animation: slideUp 0.5s ease-out;
+.dark .shadow {
+  box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.3), 0 1px 2px 0 rgba(0, 0, 0, 0.2);
 }
 
-@keyframes slideUp {
-  from {
-    opacity: 0;
-    transform: translateY(30px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
+.dark .medical-card {
+  background: rgba(31, 41, 55, 0.95) !important;
+  border-color: rgba(75, 85, 99, 0.3) !important;
+  color: var(--text-primary);
 }
 
-.auth-box h2 {
-  text-align: center;
-  margin-bottom: 2rem;
-  color: #667eea;
-  font-size: 2rem;
-  font-weight: 700;
+.dark .medical-input {
+  background-color: var(--bg-primary) !important;
+  border-color: var(--border-color) !important;
+  color: var(--text-primary);
 }
 
-.error-message {
-  background: #fee;
-  border: 1px solid #fcc;
-  color: #c33;
-  padding: 1rem;
-  border-radius: 8px;
-  margin-bottom: 1.5rem;
-  font-size: 0.9rem;
+.dark .medical-input::placeholder {
+  color: var(--text-secondary);
 }
 
-.form-group {
-  margin-bottom: 1.5rem;
+/* Enhanced Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
 }
 
-.form-group label {
-  display: block;
-  margin-bottom: 0.5rem;
-  font-weight: 600;
-  color: #555;
+::-webkit-scrollbar-track {
+  background: var(--gray-100);
+  border-radius: 4px;
 }
 
-.form-group input,
-.form-group select,
-.form-group textarea {
-  width: 100%;
-  padding: 0.875rem;
-  border: 2px solid #e0e0e0;
-  border-radius: 10px;
-  font-size: 1rem;
-  transition: all 0.3s;
-  font-family: inherit;
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(to bottom, var(--gray-300), var(--gray-400));
+  border-radius: 4px;
+  transition: background 0.3s ease;
 }
 
-.form-group input:focus,
-.form-group select:focus,
-.form-group textarea:focus {
-  outline: none;
-  border-color: #667eea;
-  box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(to bottom, var(--gray-400), var(--gray-500));
 }
 
-.btn-primary {
-  width: 100%;
-  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-  color: white;
-  padding: 1rem;
-  border: none;
-  border-radius: 10px;
-  font-size: 1rem;
-  font-weight: 600;
-  cursor: pointer;
-  transition: all 0.3s;
+.dark ::-webkit-scrollbar-track {
+  background: var(--bg-secondary);
 }
 
-.btn-primary:hover:not(:disabled) {
-  transform: translateY(-2px);
-  box-shadow: 0 10px 20px rgba(102, 126, 234, 0.3);
+.dark ::-webkit-scrollbar-thumb {
+  background: linear-gradient(to bottom, var(--gray-100), var(--gray-200));
 }
 
-.btn-primary:disabled {
-  opacity: 0.6;
-  cursor: not-allowed;
+.dark ::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(to bottom, var(--gray-200), var(--gray-300));
 }
 
-.auth-link {
-  text-align: center;
-  margin-top: 1.5rem;
-  color: #666;
+/* Professional Medical Components */
+.medical-card {
+  @apply bg-white/95 backdrop-blur-sm rounded-2xl shadow-lg border border-white/20 p-6 transition-all duration-300 hover:shadow-2xl hover:border-blue-200/50 hover:-translate-y-1;
 }
 
-.auth-link a {
-  color: #667eea;
-  font-weight: 600;
-  text-decoration: none;
+.medical-card-gradient {
+  @apply rounded-2xl shadow-xl p-6 text-white relative overflow-hidden backdrop-blur-sm;
+  background: linear-gradient(135deg, var(--primary-blue) 0%, var(--primary-blue-dark) 100%);
 }
 
-.auth-link a:hover {
-  text-decoration: underline;
+.medical-card-gradient::before {
+  content: '';
+  @apply absolute inset-0 bg-gradient-to-br from-white/10 to-transparent pointer-events-none;
 }
 
-/* Dashboard & Patients Container */
-.page-container {
-  min-height: calc(100vh - 80px);
-  background: #f5f7fa;
+.medical-button-primary {
+  @apply bg-gradient-to-r from-blue-600 to-blue-700 hover:from-blue-700 hover:to-blue-800 text-white font-semibold py-3 px-6 rounded-xl transition-all duration-300 shadow-lg hover:shadow-xl transform hover:-translate-y-0.5 active:scale-95;
 }
 
-.container {
-  max-width: 1200px;
-  margin: 0 auto;
-  padding: 2rem;
+.medical-button-secondary {
+  @apply bg-white/90 backdrop-blur-sm hover:bg-white text-gray-700 font-semibold py-3 px-6 rounded-xl transition-all duration-300 border border-gray-200 hover:border-gray-300 shadow-md hover:shadow-lg;
 }
 
-h1 {
-  font-size: 2.5rem;
-  margin-bottom: 2rem;
-  color: #2d3748;
-  font-weight: 700;
+.medical-button-success {
+  @apply bg-gradient-to-r from-green-600 to-green-700 hover:from-green-700 hover:to-green-800 text-white font-semibold py-3 px-6 rounded-xl transition-all duration-300 shadow-lg hover:shadow-xl transform hover:-translate-y-0.5;
 }
 
-/* Dashboard Cards */
+.medical-button-danger {
+  @apply bg-gradient-to-r from-red-600 to-red-700 hover:from-red-700 hover:to-red-800 text-white font-semibold py-3 px-6 rounded-xl transition-all duration-300 shadow-lg hover:shadow-xl transform hover:-translate-y-0.5;
+}
+
+.medical-input {
+  @apply w-full px-4 py-3 border border-gray-200 rounded-xl focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-all duration-300 bg-white/90 backdrop-blur-sm placeholder-gray-400 hover:border-gray-300;
+}
+
+.medical-input:focus {
+  @apply shadow-lg bg-white;
+}
+
+.medical-select {
+  @apply w-full px-4 py-3 border border-gray-200 rounded-xl focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-all duration-300 bg-white/90 backdrop-blur-sm;
+}
+
+.medical-textarea {
+  @apply w-full px-4 py-3 border border-gray-200 rounded-xl focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-all duration-300 bg-white/90 backdrop-blur-sm placeholder-gray-400 resize-none;
+}
+
+/* Enhanced Badges */
+.medical-badge {
+  @apply inline-flex items-center px-3 py-1.5 rounded-full text-xs font-semibold tracking-wide uppercase backdrop-blur-sm;
+}
+
+.medical-badge-success {
+  @apply bg-green-100/80 text-green-800 border border-green-200/50;
+}
+
+.medical-badge-warning {
+  @apply bg-yellow-100/80 text-yellow-800 border border-yellow-200/50;
+}
+
+.medical-badge-error {
+  @apply bg-red-100/80 text-red-800 border border-red-200/50;
+}
+
+.medical-badge-info {
+  @apply bg-blue-100/80 text-blue-800 border border-blue-200/50;
+}
+
+.medical-badge-purple {
+  @apply bg-purple-100/80 text-purple-800 border border-purple-200/50;
+}
+
+/* Professional Navigation */
+.medical-nav {
+  background: linear-gradient(135deg, rgba(255,255,255,0.95) 0%, rgba(255,255,255,0.9) 100%);
+  backdrop-filter: blur(20px);
+  border-bottom: 1px solid rgba(255,255,255,0.2);
+  box-shadow: 0 8px 32px rgba(0,0,0,0.1);
+}
+
+.medical-nav-link {
+  @apply text-gray-700 hover:text-blue-600 font-medium transition-all duration-300 relative px-3 py-2 rounded-lg hover:bg-blue-50;
+}
+
+/* Enhanced Dashboard */
 .dashboard-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
   gap: 2rem;
   margin-top: 2rem;
 }
 
-.dashboard-card {
-  background: white;
-  padding: 2rem;
-  border-radius: 16px;
-  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.07);
-  transition: all 0.3s;
-  cursor: pointer;
-  text-decoration: none;
-  color: inherit;
+.dashboard-stat-card {
+  @apply medical-card cursor-pointer transform transition-all duration-300 hover:scale-105;
 }
 
-.dashboard-card:hover {
-  transform: translateY(-5px);
-  box-shadow: 0 12px 24px rgba(0, 0, 0, 0.15);
+.dashboard-gradient-card {
+  @apply rounded-2xl shadow-xl p-6 text-white relative overflow-hidden transform hover:scale-105 transition-all duration-300;
 }
 
-.dashboard-card.active {
-  border: 2px solid #667eea;
+.dashboard-gradient-card::before {
+  content: '';
+  @apply absolute inset-0 bg-gradient-to-br from-white/10 to-transparent pointer-events-none;
 }
 
-.dashboard-card.disabled {
-  opacity: 0.5;
-  cursor: not-allowed;
+.dashboard-gradient-card::after {
+  content: '';
+  @apply absolute -top-1/2 -right-1/2 w-full h-full bg-gradient-to-br from-white/5 to-transparent rounded-full pointer-events-none;
 }
 
-.dashboard-card h2 {
-  font-size: 1.5rem;
-  margin-bottom: 0.5rem;
-  color: #667eea;
+/* Professional Image Viewer */
+.image-viewer {
+  @apply border-2 border-dashed border-gray-200 rounded-2xl bg-gradient-to-br from-gray-50/50 to-white/50 backdrop-blur-sm transition-all duration-300;
 }
 
-.dashboard-card.disabled h2 {
-  color: #999;
+.image-viewer:hover {
+  @apply border-blue-300 bg-gradient-to-br from-blue-50/50 to-white/50;
 }
 
-.dashboard-card p {
-  color: #666;
-  line-height: 1.6;
+.image-viewer.active {
+  @apply border-blue-500 bg-gradient-to-br from-blue-50 to-white shadow-lg;
 }
 
-/* Patients Page */
-.page-header {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  margin-bottom: 2rem;
+/* Enhanced Analysis Components */
+.analysis-progress {
+  @apply w-full bg-gray-100 rounded-full h-3 overflow-hidden shadow-inner;
 }
 
-.btn-add {
-  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-  color: white;
-  padding: 0.875rem 2rem;
-  border: none;
-  border-radius: 10px;
-  font-size: 1rem;
-  font-weight: 600;
-  cursor: pointer;
-  transition: all 0.3s;
+.analysis-progress-bar {
+  @apply bg-gradient-to-r from-blue-500 to-blue-600 h-full rounded-full transition-all duration-500 relative;
 }
 
-.btn-add:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 8px 16px rgba(102, 126, 234, 0.3);
+.analysis-progress-bar::after {
+  content: '';
+  @apply absolute inset-0 bg-gradient-to-r from-transparent via-white/30 to-transparent animate-pulse;
 }
 
-/* Form Card */
-.form-card {
-  background: white;
-  padding: 2rem;
-  border-radius: 16px;
-  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.07);
-  margin-bottom: 2rem;
-  animation: slideUp 0.3s ease-out;
+/* Professional Report Styling */
+.report-section {
+  @apply mb-6 p-6 bg-gradient-to-r from-gray-50/80 to-white/80 backdrop-blur-sm rounded-2xl border border-gray-100/50;
 }
 
-.form-card h2 {
-  color: #667eea;
-  margin-bottom: 1.5rem;
-  font-size: 1.75rem;
+.report-section h3 {
+  @apply font-bold text-gray-900 mb-3 uppercase text-sm tracking-wider flex items-center;
 }
 
-.form-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-  gap: 1.5rem;
-  margin-bottom: 1.5rem;
+.report-section h3::before {
+  content: '';
+  @apply w-1 h-4 bg-gradient-to-b from-blue-500 to-blue-600 rounded-full mr-3;
 }
 
-.form-actions {
-  display: flex;
-  gap: 1rem;
+.report-section p {
+  @apply text-gray-700 leading-relaxed;
 }
 
-.btn-submit {
-  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-  color: white;
-  padding: 0.875rem 2rem;
-  border: none;
-  border-radius: 10px;
-  font-size: 1rem;
-  font-weight: 600;
-  cursor: pointer;
-  transition: all 0.3s;
+/* Enhanced Sidebar */
+.sidebar-item {
+  @apply flex items-center px-4 py-3 text-sm font-medium rounded-xl transition-all duration-300 relative;
 }
 
-.btn-submit:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 8px 16px rgba(102, 126, 234, 0.3);
+.sidebar-item:hover {
+  @apply bg-gradient-to-r from-gray-50 to-white/50 transform translate-x-1;
 }
 
-.btn-cancel {
-  background: #e0e0e0;
-  color: #666;
-  padding: 0.875rem 2rem;
-  border: none;
-  border-radius: 10px;
-  font-size: 1rem;
-  font-weight: 600;
-  cursor: pointer;
-  transition: all 0.3s;
+.sidebar-item.active {
+  @apply bg-gradient-to-r from-blue-50 to-blue-100/50 text-blue-700 shadow-md backdrop-blur-sm;
 }
 
-.btn-cancel:hover {
-  background: #d0d0d0;
+.sidebar-item.active::after {
+  content: '';
+  @apply absolute right-0 top-1/2 transform -translate-y-1/2 w-1 h-8 bg-gradient-to-b from-blue-500 to-blue-600 rounded-l-full;
 }
 
-/* Patient Cards Grid */
-.patients-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
-  gap: 1.5rem;
+/* Professional Tables */
+.medical-table {
+  @apply w-full bg-white/95 backdrop-blur-sm rounded-2xl shadow-lg border border-gray-100/50 overflow-hidden;
 }
 
-.patient-card {
-  background: white;
-  padding: 1.5rem;
-  border-radius: 16px;
-  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.07);
-  transition: all 0.3s;
-  animation: slideUp 0.3s ease-out;
+.medical-table th {
+  @apply px-6 py-4 text-left text-xs font-semibold text-gray-500 uppercase tracking-wider bg-gradient-to-r from-gray-50/80 to-white/80 border-b border-gray-100/50;
 }
 
-.patient-card:hover {
-  transform: translateY(-5px);
-  box-shadow: 0 12px 24px rgba(0, 0, 0, 0.15);
+.medical-table td {
+  @apply px-6 py-4 whitespace-nowrap text-sm text-gray-900 border-b border-gray-50/50;
 }
 
-.patient-card h3 {
-  color: #2d3748;
-  font-size: 1.25rem;
-  margin-bottom: 1rem;
-  font-weight: 700;
+.medical-table tr:hover {
+  @apply bg-gradient-to-r from-gray-50/50 to-white/50;
 }
 
-.patient-info {
-  margin-bottom: 1rem;
+/* Enhanced Modals */
+.medical-modal {
+  @apply fixed inset-0 bg-black/50 backdrop-blur-sm flex items-center justify-center z-50 p-4;
 }
 
-.patient-info p {
-  margin-bottom: 0.5rem;
-  color: #666;
-  line-height: 1.6;
+.medical-modal-content {
+  @apply bg-white/95 backdrop-blur-sm rounded-2xl shadow-2xl w-full max-w-md transform transition-all duration-300 border border-white/20;
 }
 
-.patient-info strong {
-  color: #333;
-  font-weight: 600;
+/* Professional Forms */
+.medical-form {
+  @apply space-y-6;
 }
 
-.medical-history {
-  background: #f8f9fa;
-  padding: 1rem;
-  border-radius: 8px;
-  margin-top: 0.5rem;
-  font-size: 0.9rem;
-  color: #555;
-  line-height: 1.5;
+.medical-form-group {
+  @apply space-y-2;
 }
 
-.patient-actions {
-  display: flex;
-  gap: 0.75rem;
-  margin-top: 1rem;
+.medical-form-label {
+  @apply block text-sm font-semibold text-gray-700;
 }
 
-.btn-edit {
-  flex: 1;
-  background: #667eea;
-  color: white;
-  padding: 0.75rem;
-  border: none;
-  border-radius: 8px;
-  font-weight: 600;
-  cursor: pointer;
-  transition: all 0.3s;
+.medical-form-error {
+  @apply text-sm text-red-600 mt-1;
 }
 
-.btn-edit:hover {
-  background: #5568d3;
+/* Enhanced Toggle Switch */
+.medical-toggle {
+  @apply relative inline-flex items-center cursor-pointer;
 }
 
-.btn-delete {
-  flex: 1;
-  background: #ef4444;
-  color: white;
-  padding: 0.75rem;
-  border: none;
-  border-radius: 8px;
-  font-weight: 600;
-  cursor: pointer;
-  transition: all 0.3s;
+.medical-toggle input {
+  @apply sr-only;
 }
 
-.btn-delete:hover {
-  background: #dc2626;
+.medical-toggle input:checked + .medical-toggle-slider {
+  @apply bg-gradient-to-r from-blue-500 to-blue-600;
 }
 
-/* Empty State */
-.empty-state {
-  text-align: center;
-  padding: 4rem 2rem;
-  background: white;
-  border-radius: 16px;
-  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.07);
+.medical-toggle input:checked + .medical-toggle-slider:after {
+  @apply translate-x-full;
 }
 
-.empty-state p {
-  font-size: 1.25rem;
-  color: #666;
+.medical-toggle-slider {
+  @apply w-11 h-6 bg-gray-200 rounded-full relative cursor-pointer transition-colors duration-300;
 }
 
-/* Loading State */
-.loading {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  min-height: 400px;
-  font-size: 1.25rem;
-  color: #667eea;
+.medical-toggle-slider:after {
+  content: '';
+  @apply absolute top-[2px] left-[2px] bg-white border border-gray-300 rounded-full h-5 w-5 transition-all duration-300;
 }
 
-/* Responsive */
+/* Enhanced Status Indicators */
+.status-indicator {
+  @apply w-3 h-3 rounded-full relative;
+}
+
+.status-indicator::after {
+  content: '';
+  @apply absolute inset-0 rounded-full animate-ping;
+}
+
+.status-normal {
+  @apply bg-green-500;
+}
+
+.status-normal::after {
+  @apply bg-green-400;
+}
+
+.status-warning {
+  @apply bg-yellow-500;
+}
+
+.status-warning::after {
+  @apply bg-yellow-400;
+}
+
+.status-critical {
+  @apply bg-red-500;
+}
+
+.status-critical::after {
+  @apply bg-red-400;
+}
+
+.status-processing {
+  @apply bg-blue-500;
+}
+
+.status-processing::after {
+  @apply bg-blue-400;
+}
+
+/* Enhanced Loading States */
+.loading-spinner {
+  @apply animate-spin rounded-full border-2 border-current border-t-transparent;
+}
+
+.loading-dots {
+  @apply flex space-x-1;
+}
+
+.loading-dots > div {
+  @apply w-2 h-2 bg-current rounded-full animate-pulse;
+}
+
+.loading-dots > div:nth-child(2) {
+  animation-delay: 0.2s;
+}
+
+.loading-dots > div:nth-child(3) {
+  animation-delay: 0.4s;
+}
+
+/* Professional Animations */
+@keyframes slideInUp {
+  from {
+    transform: translateY(30px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+@keyframes slideInRight {
+  from {
+    transform: translateX(-30px);
+    opacity: 0;
+  }
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+@keyframes fadeInScale {
+  from {
+    transform: scale(0.95);
+    opacity: 0;
+  }
+  to {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+@keyframes pulse-glow {
+  0%, 100% {
+    opacity: 1;
+    box-shadow: 0 0 0 0 rgba(59, 130, 246, 0.4);
+  }
+  50% {
+    opacity: 0.8;
+    box-shadow: 0 0 0 10px rgba(59, 130, 246, 0);
+  }
+}
+
+.animate-slideInUp {
+  animation: slideInUp 0.4s ease-out;
+}
+
+.animate-slideInRight {
+  animation: slideInRight 0.4s ease-out;
+}
+
+.animate-fadeInScale {
+  animation: fadeInScale 0.3s ease-out;
+}
+
+.animate-pulse-glow {
+  animation: pulse-glow 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+/* Responsive Design */
 @media (max-width: 768px) {
-  .container {
-    padding: 1rem;
+  .medical-card {
+    @apply p-4;
   }
   
-  .page-header {
-    flex-direction: column;
-    gap: 1rem;
-    align-items: stretch;
+  .medical-button-primary,
+  .medical-button-secondary {
+    @apply px-4 py-2 text-sm;
   }
   
-  .dashboard-grid,
-  .patients-grid {
+  .dashboard-gradient-card {
+    @apply p-4;
+  }
+  
+  .dashboard-grid {
     grid-template-columns: 1fr;
-  }
-  
-  nav .container {
-    flex-direction: column;
     gap: 1rem;
   }
+}
+
+/* Print Styles */
+@media print {
+  body {
+    background: white !important;
+  }
   
-  nav .nav-links {
-    flex-direction: column;
-    gap: 0.5rem;
+  .no-print {
+    display: none !important;
+  }
+  
+  .medical-card {
+    @apply shadow-none border border-gray-300;
+  }
+}
+
+/* Accessibility */
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+.focus-visible {
+  @apply outline-none ring-2 ring-blue-500 ring-offset-2;
+}
+
+/* High Contrast Mode */
+@media (prefers-contrast: high) {
+  .medical-card {
+    @apply border-2 border-gray-900;
+  }
+  
+  .medical-button-primary {
+    @apply bg-blue-800 border-2 border-blue-900;
   }
 }

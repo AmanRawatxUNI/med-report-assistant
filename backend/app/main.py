@@ -4,7 +4,7 @@ from fastapi.staticfiles import StaticFiles
 from pathlib import Path
 from .database import engine
 from . import models
-from .routers import users, patients, images
+from .routers import users, patients, images, reports, oauth
 
 models.Base.metadata.create_all(bind=engine)
 
@@ -25,6 +25,8 @@ app.mount("/uploads", StaticFiles(directory="uploads"), name="uploads")
 app.include_router(users.router)
 app.include_router(patients.router)
 app.include_router(images.router)
+app.include_router(reports.router)
+app.include_router(oauth.router)
 
 @app.get("/")
 def root():
